@@ -7,14 +7,20 @@ cask "handspan" do
   desc "Uses one keyboard and mouse on other devices over Bluetooth"
   homepage "https://tinkerfold.com/handspan"
 
+  livecheck do
+    url("https://tinkerfold.com/handspan/latest.json")
+    strategy :json do |json|
+      json.dig("mac", "version")
+    end
+  end
+
+  auto_updates true
   depends_on macos: :ventura
 
   app "Handspan.app"
 
-  # The app is signed with Tinkerfold's own certificate but not notarised, and
-  # macOS refuses a quarantined app that is not notarised. Clearing the
-  # attribute Homebrew sets on the download is what a user would otherwise do
-  # by hand (Open Anyway).
+  # The published app uses Tinkerfold's own certificate. The tap clears
+  # quarantine on the installed bundle so it can open without a Gatekeeper prompt.
   postflight_steps do
     run "/usr/bin/xattr",
         args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Handspan.app"],
@@ -26,19 +32,39 @@ cask "handspan" do
   uninstall early_script: {
     executable: "/bin/sh",
     args:       ["-s", "--", "#{appdir}/Handspan.app/Contents/MacOS/Handspan"],
-    input:      <<~'SH',
+    input:      <<~SH,
       executable=$1
       [ -f "$executable" ] || exit 0
 
       is_installed_copy() {
         running=$(/bin/ps -ww -p "$1" -o comm= 2>/dev/null) || return 1
-        [ "$running" -ef "$executable" ]
+        case "$running" in
+          /*) [ "$running" -ef "$executable" ] ;;
+          *)
+            # lsof can identify a relative launch, but only for the current user.
+            owner=$(/bin/ps -p "$1" -o uid=) || return 1
+            if [ "$owner" -ne "$current_uid" ]; then
+              echo "Cannot identify the Handspan copy in another account. Quit it there and retry." >&2
+              exit 1
+            fi
+            /usr/sbin/lsof -nP -a -p "$1" -d txt -t -- "$executable" >/dev/null 2>&1 ;;
+        esac
       }
 
-      candidates=$(/usr/bin/pgrep -x -u "$(/usr/bin/id -u)" Handspan) || {
+      current_uid=$(/usr/bin/id -u) || exit 1
+      candidates=$(/usr/bin/pgrep -x Handspan) || {
         [ "$?" -eq 1 ] && exit 0
         exit 1
       }
+      # Check all sessions before asking any copy to quit.
+      for pid in $candidates; do
+        is_installed_copy "$pid" || continue
+        owner=$(/bin/ps -p "$pid" -o uid=) || continue
+        if [ "$owner" -ne "$current_uid" ]; then
+          echo "Handspan is running from this installation in another account. Quit it there and retry." >&2
+          exit 1
+        fi
+      done
       for pid in $candidates; do
         is_installed_copy "$pid" || continue
         kill -TERM "$pid" || { is_installed_copy "$pid" && exit 1; }

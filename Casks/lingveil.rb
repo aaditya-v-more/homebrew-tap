@@ -1,6 +1,6 @@
 cask "lingveil" do
-  version "0.2.7"
-  sha256 "a736c9b081de56899835114329cff07e81404f0547b096e8a0fbd23cbd4cf49a"
+  version "0.2.8"
+  sha256 "eaea75c5645ada89121030913a5b6004c62495004ebeaf637bedfb3709256f73"
 
   url "https://tinkerfold.com/download/lingveil/#{version}/Lingveil-#{version}-mac.zip"
   name "Lingveil"

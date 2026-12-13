@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Codex Graft for Mac</title>
+    <item>
+      <title>Codex Graft 0.3.0</title>
+      <sparkle:version>3000</sparkle:version>
+      <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <pubDate>Sun, 13 Dec 2026 17:06:01 GMT</pubDate>
+      <description sparkle:format="plain-text"># Codex Graft 0.3.0 for Mac
+
+Choose who answers in each native Codex app and in Terminal. You can keep one conversation going across approved accounts or give work and personal profiles their own apps.
+
+```sh
+brew install --cask aaditya-v-more/tap/codex-graft
+```
+
+- **Shared Usage** has separate account lists, connections and chat assignments for each app and the CLI. The answering account receives the context sent by Codex, including earlier messages and tool results. Add only accounts allowed to see that work.
+- **Codex CLI** uses `codex --profile graft`. Your usual provider and model stay in place. Choose Luna for a shared chat that includes a Free account.
+- **Dictation** offers the ChatGPT composer shortcut and background Codex audio. The accuracy comparison is optional. Dictation starts off.
+- **Updates** checks hourly while Graft runs. Signed downloads install when idle. Turn off automatic installation in Settings to choose when to install.
+
+Upgrading from 0.2 keeps the existing approvals in the main app and CLI, including whether sharing was off. Additional apps start with empty lists.
+
+Requires an Apple silicon Mac with macOS 15 or later and a compatible Codex installation. Install ChatGPT for Mac to use the desktop features. The app is ad hoc signed and has no Apple notarization. macOS may require approval in System Settings → Privacy &amp; Security.
+
+Codex Graft is an independent utility.</description>
+      <enclosure url="https://github.com/aaditya-v-more/homebrew-tap/releases/download/codex-graft-v0.3.0/Codex-Graft-0.3.0-mac-arm64.zip" length="45982910" type="application/octet-stream" sparkle:edSignature="MW+EzLyQNkbytcBu2fAGJQqGYQaLiRiiCl2CWY1brH5Vcy9HoJ5n9OIlGK4pbmItGZfY6347bOnQfBRz2TBmBg=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: mQ0Dei66/z4cIx/w47Tk+PpoNsKKv9Zcg9j2ycV1KoKrUFxjgYnrodyW8s7PEyNiRldqEAx9PkPmqDH8TlWoCg==
+length: 2552
+-->

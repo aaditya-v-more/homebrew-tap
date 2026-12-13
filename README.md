@@ -14,6 +14,7 @@ Or name it inline and skip the tap step:
 
 | | |
 | --- | --- |
+| [codex-graft](https://github.com/aaditya-v-more/homebrew-tap/releases?q=codex-graft) (cask) | Choose the accounts that can answer in each Codex app and the CLI on Mac. Install with `brew install --cask aaditya-v-more/tap/codex-graft`. |
 | [claude-ollama](https://github.com/aaditya-v-more/claude-ollama) (cask) | Runs Claude Desktop against a local Ollama gateway — environment overrides for the retry, concurrency and context-window settings a small self-hosted endpoint needs, plus a pacing proxy that keeps in-flight requests under the gateway's limit. |
 | [toldit](https://tinkerfold.com/toldit) (cask) | A small reader for EPUB, PDF and text that reads books aloud, highlighting the sentence and the word being spoken. Works with system voices and plugin TTS engines. |
 | [google-tts-local](https://github.com/aaditya-v-more/google-tts-local) (formula) | Runs Google's on-device text-to-speech voices locally on Apple Silicon, with a CLI and optional HTTP server. |
@@ -29,9 +30,10 @@ an upgrade from the old token and an uninstall on a clean Mac using the preview
 URL and the same SHA-256. The release lead switches the public tap during cutover.
 The 1.2.0 archive stays at `https://tinkerfold.com/download/earmark/1.2.0/Earmark.zip`.
 
-Each entry is built from its own repository; this one holds only the formulae
-and casks. ToldIt and Lingveil are downloaded from tinkerfold.com. Anything
-about the packaging itself belongs here.
+Each tool is built in its own repository. This tap hosts the formulae and
+casks, plus the signed update feed and Mac downloads for Codex Graft.
+ToldIt and Lingveil are downloaded from tinkerfold.com. Anything about
+the packaging itself belongs here.
 
 ## Trust
 
@@ -47,6 +49,10 @@ notarised (the first two are ad-hoc signed, Lingveil carries a development
 signature), and macOS refuses to open a quarantined app that is not notarised,
 so without it every install would end with the user typing `xattr -dr` by hand. Nothing about the
 app's signing changes.
+
+The `codex-graft` cask leaves macOS quarantine in place. The app is ad hoc
+signed and has no Apple notarization. First launch may require approval
+in System Settings → Privacy & Security.
 
 The `google-tts-local` formula builds from source and ad-hoc signs the engine
 helper with Apple's custom x18 ABI and hypervisor entitlements. The helper is

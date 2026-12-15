@@ -7,6 +7,13 @@ cask "handspan" do
   desc "Uses one keyboard and mouse on other devices over Bluetooth"
   homepage "https://tinkerfold.com/handspan"
 
+  livecheck do
+    url "https://tinkerfold.com/handspan/latest.json"
+    strategy :json do |json|
+      json.dig("mac", "version")
+    end
+  end
+
   depends_on macos: :ventura
 
   app "Handspan.app"

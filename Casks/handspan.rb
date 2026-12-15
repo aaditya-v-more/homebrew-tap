@@ -26,7 +26,7 @@ cask "handspan" do
   uninstall early_script: {
     executable: "/bin/sh",
     args:       ["-s", "--", "#{appdir}/Handspan.app/Contents/MacOS/Handspan"],
-    input:      <<~'SH',
+    input:      <<~SH,
       executable=$1
       [ -f "$executable" ] || exit 0
 

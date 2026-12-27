@@ -1,6 +1,6 @@
 cask "handspan" do
-  version "0.1.5"
-  sha256 "51e1a5485ce967cfaf8de984d77d6b891d0ea140ed007f85f340fa85ab3c2b5d"
+  version "0.2.0"
+  sha256 "d1507e633e2c56f38c745cd0a4c408df2c433cb8159a1d01273dd0278df30d9a"
 
   url "https://tinkerfold.com/download/handspan/#{version}/Handspan-#{version}-mac.zip"
   name "Handspan"
@@ -63,10 +63,13 @@ cask "handspan" do
     SH
   }
 
-  # Settings (devices, shortcuts, options), logs and crash reports.
-  zap trash: [
-    "~/Library/Logs/DiagnosticReports/Handspan-*.ips",
-    "~/Library/Logs/Handspan",
-    "~/Library/Preferences/com.tinkerfold.handspan.plist",
-  ]
+  # Settings (devices, shortcuts, options), copied files, logs, crash reports and the
+  # driver of Handspan Microphone, which only an administrator can remove.
+  zap delete: "/Library/Audio/Plug-Ins/HAL/HandspanMicrophone.driver",
+      trash:  [
+        "~/Library/Application Support/Handspan",
+        "~/Library/Logs/DiagnosticReports/Handspan-*.ips",
+        "~/Library/Logs/Handspan",
+        "~/Library/Preferences/com.tinkerfold.handspan.plist",
+      ]
 end

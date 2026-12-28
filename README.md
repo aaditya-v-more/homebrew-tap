@@ -16,19 +16,11 @@ Or name it inline and skip the tap step:
 | --- | --- |
 | [codex-graft](https://github.com/aaditya-v-more/homebrew-tap/releases?q=codex-graft) (cask) | Choose the accounts that can answer in each Codex app and the CLI on Mac. Install with `brew install --cask aaditya-v-more/tap/codex-graft`. |
 | [claude-ollama](https://github.com/aaditya-v-more/claude-ollama) (cask) | Runs Claude Desktop against a local Ollama gateway — environment overrides for the retry, concurrency and context-window settings a small self-hosted endpoint needs, plus a pacing proxy that keeps in-flight requests under the gateway's limit. |
-| [toldit](https://tinkerfold.com/toldit) (cask) | A small reader for EPUB, PDF and text that reads books aloud, highlighting the sentence and the word being spoken. Works with system voices and plugin TTS engines. |
+| [toldit](https://tinkerfold.com/toldit) (cask) | Reads books and comics aloud and follows along on the page. Works with the Mac's own voices and with AI voices it downloads. |
 | [google-tts-local](https://github.com/aaditya-v-more/google-tts-local) (formula) | Runs Google's on-device text-to-speech voices locally on Apple Silicon, with a CLI and optional HTTP server. |
 | [lingveil](https://tinkerfold.com/#lingveil) (cask) | Translates what's on screen in place: labels, messages and paragraphs are repainted in your language in the same spot, with the app's own colors and type. Uses Google with no key, local models or Apple's built-in translation. |
 
-Install the reader with `brew install --cask aaditya-v-more/tap/toldit`. Homebrew
-recognizes its former token, `earmark`. This branch prepares the 2.0.0 cask.
-
-The cask pins the independently verified `ToldIt.zip` at
-`https://tinkerfold.com/download/toldit/2.0.0/ToldIt.zip`. Confirm its checksum
-against the preview archive and update feed. Verify a fresh install,
-an upgrade from the old token and an uninstall on a clean Mac using the preview
-URL and the same SHA-256. The release lead switches the public tap during cutover.
-The 1.2.0 archive stays at `https://tinkerfold.com/download/earmark/1.2.0/Earmark.zip`.
+Install ToldIt with `brew install --cask aaditya-v-more/tap/toldit`.
 
 Each tool is built in its own repository. This tap hosts the formulae and
 casks, plus the signed update feed and Mac downloads for Codex Graft.

@@ -1,11 +1,10 @@
 cask "toldit" do
-  version "2.5.3"
-  sha256 "d73f98e3de296f10165c8263a978e6beaafeb37419d5d1321427608c09a9949f"
+  version "2.6.0"
+  sha256 "32816a3ea252f4632948b01e14589152a8a1cb5b26049635bae86af40b6edf53"
 
   url "https://tinkerfold.com/download/toldit/#{version}/ToldIt.zip"
   name "ToldIt"
-  name "Earmark"
-  desc "Reads EPUB, PDF and text books aloud, highlighting each sentence and word"
+  desc "Reads books and comics aloud and follows along on the page"
   homepage "https://tinkerfold.com/toldit"
 
   depends_on macos: :sonoma
@@ -24,13 +23,13 @@ cask "toldit" do
   # Unpacked books, plugin settings, the reading position in each book, and the
   # cookies and other HTTP state macOS keeps for the app.
   zap trash: [
-    "~/Library/Application Support/Earmark",
-    "~/Library/Caches/Earmark",
-    "~/Library/Caches/com.aadityavmore.earmark",
-    "~/Library/HTTPStorages/com.aadityavmore.earmark",
-    "~/Library/Logs/Earmark",
-    "~/Library/Preferences/com.aadityavmore.earmark.plist",
-    "~/Library/Saved Application State/com.aadityavmore.earmark.savedState",
-    "~/Library/WebKit/com.aadityavmore.earmark",
+    "~/Library/Application Support/ToldIt",
+    "~/Library/Caches/ToldIt",
+    "~/Library/Caches/com.tinkerfold.toldit",
+    "~/Library/HTTPStorages/com.tinkerfold.toldit",
+    "~/Library/Logs/ToldIt",
+    "~/Library/Preferences/com.tinkerfold.toldit.plist",
+    "~/Library/Saved Application State/com.tinkerfold.toldit.savedState",
+    "~/Library/WebKit/com.tinkerfold.toldit",
   ]
 end

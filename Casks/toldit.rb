@@ -1,6 +1,6 @@
 cask "toldit" do
-  version "2.7.0"
-  sha256 "a35b5589bfb6e41ef4ea06dfcf22c3c6dba8e4b86d559037abe4f765ec090334"
+  version "2.7.1"
+  sha256 "107fbf4e19f008a4ab72fc2545167c8c9a74b32fe3c4bf57a36e324a1903b6cf"
 
   url "https://tinkerfold.com/download/toldit/#{version}/ToldIt.zip"
   name "ToldIt"

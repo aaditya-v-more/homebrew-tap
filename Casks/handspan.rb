@@ -1,6 +1,6 @@
 cask "handspan" do
-  version "0.4.1"
-  sha256 "792b26270fddda966602681d5e91b6290ee2c036f32f9b2a8b7dc6d22d840b1a"
+  version "0.4.3"
+  sha256 "e80d1da1fd81316bad5805ede0a42ccca44b64a315e9b61e46c4d15c668f2862"
 
   url "https://tinkerfold.com/download/handspan/#{version}/Handspan-#{version}-mac.zip"
   name "Handspan"

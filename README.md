@@ -17,6 +17,7 @@ Or name it inline and skip the tap step:
 | [codex-graft](https://github.com/aaditya-v-more/homebrew-tap/releases?q=codex-graft) (cask) | Choose the accounts that can answer in each Codex app and the CLI on Mac. Install with `brew install --cask aaditya-v-more/tap/codex-graft`. |
 | [claude-ollama](https://github.com/aaditya-v-more/claude-ollama) (cask) | Runs Claude Desktop against a local Ollama gateway — environment overrides for the retry, concurrency and context-window settings a small self-hosted endpoint needs, plus a pacing proxy that keeps in-flight requests under the gateway's limit. |
 | [toldit](https://tinkerfold.com/toldit) (cask) | Reads books and comics aloud and follows along on the page. Works with the Mac's own voices and with AI voices it downloads. |
+| [handspan](https://tinkerfold.com/handspan) (cask) | Makes a Mac work as the Bluetooth keyboard and mouse of another computer, a tablet or a phone. Install with `brew install --cask aaditya-v-more/tap/handspan`. |
 | [google-tts-local](https://github.com/aaditya-v-more/google-tts-local) (formula) | Runs Google's on-device text-to-speech voices locally on Apple Silicon, with a CLI and optional HTTP server. |
 | [lingveil](https://tinkerfold.com/#lingveil) (cask) | Translates what's on screen in place: labels, messages and paragraphs are repainted in your language in the same spot, with the app's own colors and type. Uses Google with no key, local models or Apple's built-in translation. |
 
@@ -24,7 +25,7 @@ Install ToldIt with `brew install --cask aaditya-v-more/tap/toldit`.
 
 Each tool is built in its own repository. This tap hosts the formulae and
 casks, plus the signed update feed and Mac downloads for Codex Graft.
-ToldIt and Lingveil are downloaded from tinkerfold.com. Anything about
+Handspan, ToldIt and Lingveil are downloaded from tinkerfold.com. Anything about
 the packaging itself belongs here.
 
 ## Trust
